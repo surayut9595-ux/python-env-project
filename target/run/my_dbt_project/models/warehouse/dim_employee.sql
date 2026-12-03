@@ -7,6 +7,7 @@
     
     as (
       SELECT
+    ROW_NUMBER() OVER (ORDER BY employee_id) AS employee_key,
     employee_id,
     company,
     last_name,
@@ -22,7 +23,8 @@
     city,
     state_province,
     zip_postal_code,
-    country_region
+    country_region,
+    CURRENT_TIMESTAMP AS insertion_timestamp
 FROM "northwind"."main_staging"."stg_employees"
     );
     

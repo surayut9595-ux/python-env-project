@@ -1,15 +1,32 @@
-WITH date_spine AS (
-    SELECT UNNEST(GENERATE_SERIES(DATE '2006-01-01', DATE '2006-12-31', INTERVAL '1 day'))::DATE AS full_date
+-- มิติวันที่: 1 แถว = 1 วัน ครอบคลุมทุกวันในปีที่มีใบสั่งซื้อ ของทั้ง 2 ระบบ
+-- ปีงบประมาณในตัวอย่างนี้ให้ตรงกับปีปฏิทิน
+with orders as (
+    select order_date from "northwind"."main_staging"."stg_orders"
+    union all
+    select order_date from "northwind"."main_staging"."stg_legacy_orders"
+),
+bounds as (
+    select
+        date_trunc('year', min(order_date))                                     as first_day,
+        date_trunc('year', max(order_date)) + interval 1 year - interval 1 day  as last_day
+    from orders
+),
+days as (
+    select cast(unnest(generate_series(first_day, last_day, interval 1 day)) as date) as full_date
+    from bounds
 )
-SELECT
-    CAST(STRFTIME(full_date, '%Y%m%d') AS INTEGER) AS date_id,
+select
+    cast(strftime(full_date, '%Y%m%d') as integer)  as date_key,
     full_date,
-    EXTRACT(YEAR FROM full_date) AS year,
-    EXTRACT(QUARTER FROM full_date) AS quarter,
-    EXTRACT(MONTH FROM full_date) AS month,
-    STRFTIME(full_date, '%B') AS month_name,
-    EXTRACT(DAY FROM full_date) AS day,
-    EXTRACT(DOW FROM full_date) AS day_of_week,
-    STRFTIME(full_date, '%A') AS day_name,
-    CASE WHEN EXTRACT(DOW FROM full_date) IN (0, 6) THEN TRUE ELSE FALSE END AS is_weekend
-FROM date_spine
+    year(full_date)                                 as year,
+    weekofyear(full_date)                           as year_week,
+    dayofyear(full_date)                            as year_day,
+    year(full_date)                                 as fiscal_year,
+    'Q' || quarter(full_date)                       as fiscal_qtr,
+    month(full_date)                                as month,
+    monthname(full_date)                            as month_name,
+    isodow(full_date)                               as week_day,
+    dayname(full_date)                              as day_name,
+    isodow(full_date) <= 5                          as day_is_weekday
+from days
+order by date_key

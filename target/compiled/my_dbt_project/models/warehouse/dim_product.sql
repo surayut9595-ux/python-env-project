@@ -1,4 +1,5 @@
 SELECT
+    ROW_NUMBER() OVER (ORDER BY p.product_id) AS product_key,
     p.product_id,
     p.product_code,
     p.product_name,
@@ -12,7 +13,8 @@ SELECT
     p.minimum_reorder_quantity,
     p.category,
     p.supplier_id,
-    s.supplier_company
+    s.supplier_company,
+    CURRENT_TIMESTAMP AS insertion_timestamp
 FROM "northwind"."main_staging"."stg_products" p
 LEFT JOIN "northwind"."main_staging"."stg_suppliers" s
     ON p.supplier_id = s.supplier_id

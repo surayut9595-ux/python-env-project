@@ -1,4 +1,10 @@
-SELECT DISTINCT
+WITH dedup_customer AS (
+    SELECT *
+    FROM {{ ref('stg_customer') }}
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY id) = 1
+)
+SELECT
+    ROW_NUMBER() OVER (ORDER BY id) AS customer_key,
     id AS customer_id,
     company,
     last_name,
@@ -14,5 +20,6 @@ SELECT DISTINCT
     city,
     state_province,
     zip_postal_code,
-    country_region
-FROM {{ ref('stg_customer') }}
+    country_region,
+    CURRENT_TIMESTAMP AS insertion_timestamp
+FROM dedup_customer
