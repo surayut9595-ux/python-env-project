@@ -1,7 +1,12 @@
 
+    
+
+    create  table
+      "northwind"."main_staging"."stg_suppliers__dbt_tmp"
   
-  create view "northwind"."main_staging"."stg_suppliers__dbt_tmp" as (
-    SELECT
+    
+    as (
+      SELECT
     id AS supplier_id,
     company AS supplier_company,
     last_name,
@@ -21,4 +26,6 @@
     notes,
     attachments
 FROM raw.suppliers
-  );
+    );
+    
+  

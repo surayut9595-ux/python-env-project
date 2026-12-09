@@ -1,7 +1,12 @@
 
+    
+
+    create  table
+      "northwind"."main_staging"."stg_legacy_orders__dbt_tmp"
   
-  create view "northwind"."main_staging"."stg_legacy_orders__dbt_tmp" as (
-    SELECT
+    
+    as (
+      SELECT
     'legacy' AS source_system,
     id AS order_id,
     employee_id,
@@ -24,4 +29,6 @@
     TRY_CAST(tax_status_id AS BIGINT) AS tax_status_id,
     status_id AS order_status_id
 FROM raw.legacy_orders
-  );
+    );
+    
+  

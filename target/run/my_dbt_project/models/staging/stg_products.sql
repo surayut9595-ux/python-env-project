@@ -1,7 +1,12 @@
 
+    
+
+    create  table
+      "northwind"."main_staging"."stg_products__dbt_tmp"
   
-  create view "northwind"."main_staging"."stg_products__dbt_tmp" as (
-    SELECT
+    
+    as (
+      SELECT
     id AS product_id,
     TRY_CAST(SPLIT_PART(CAST(supplier_ids AS VARCHAR), ';', 1) AS BIGINT) AS supplier_id,
     product_code,
@@ -17,4 +22,6 @@
     REPLACE(category, 'Dairy `dl_northwind`.`products`', 'Dairy products') AS category,
     attachments
 FROM raw.products
-  );
+    );
+    
+  

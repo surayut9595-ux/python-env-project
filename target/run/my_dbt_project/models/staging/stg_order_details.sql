@@ -1,7 +1,12 @@
 
+    
+
+    create  table
+      "northwind"."main_staging"."stg_order_details__dbt_tmp"
   
-  create view "northwind"."main_staging"."stg_order_details__dbt_tmp" as (
-    SELECT
+    
+    as (
+      SELECT
     'current' AS source_system,
     id AS order_detail_id,
     order_id,
@@ -14,4 +19,6 @@
     purchase_order_id,
     inventory_id
 FROM raw.order_details
-  );
+    );
+    
+  

@@ -1,11 +1,11 @@
 WITH dedup_customer AS (
     SELECT *
     FROM "northwind"."main_staging"."stg_customer"
-    QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY id) = 1
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY customer_id) = 1
 )
 SELECT
-    ROW_NUMBER() OVER (ORDER BY id) AS customer_key,
-    id AS customer_id,
+    ROW_NUMBER() OVER (ORDER BY customer_id) AS customer_key,
+    customer_id,
     company,
     last_name,
     first_name,

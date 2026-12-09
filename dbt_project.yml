@@ -16,7 +16,7 @@ clean-targets:
 models:
   my_dbt_project:
     staging:
-      +materialized: view
+      +materialized: table
       +schema: staging
     warehouse:
       +materialized: table
